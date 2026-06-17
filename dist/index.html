@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Task - Premium Smart Todo</title>
+  <script type="module" crossorigin src="/assets/index-x7Evx1Vq.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BF1RJzpn.css">
+</head>
+<body>
+    
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-logo">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h1>Aether Task</h1>
+            </div>
+
+            <!-- Smart Greeting & AI Coach -->
+            <div class="smart-coach-card" id="coach-card">
+                <div class="coach-header">
+                    <i data-lucide="brain-circuit"></i>
+                    <span>Smart Coach</span>
+                </div>
+                <div class="coach-greeting" id="coach-greeting">Hello!</div>
+                <div class="coach-tip" id="coach-tip">Type a task using natural language. For example: "Water plants tomorrow at 4 PM #home !high".</div>
+            </div>
+
+            <!-- Navigation / State Filters -->
+            <div class="nav-section">
+                <div class="section-title">Status Focus</div>
+                <nav class="filter-list">
+                    <button class="filter-btn active" data-filter="all">
+                        <div class="filter-btn-left">
+                            <i data-lucide="layers"></i>
+                            <span>All Tasks</span>
+                        </div>
+                        <span class="filter-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="active">
+                        <div class="filter-btn-left">
+                            <i data-lucide="play-circle"></i>
+                            <span>Active</span>
+                        </div>
+                        <span class="filter-count" id="count-active">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="due">
+                        <div class="filter-btn-left">
+                            <i data-lucide="clock"></i>
+                            <span>Due Soon</span>
+                        </div>
+                        <span class="filter-count" id="count-due">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="missed">
+                        <div class="filter-btn-left">
+                            <i data-lucide="alert-triangle"></i>
+                            <span>Missed</span>
+                        </div>
+                        <span class="filter-count" id="count-missed">0</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <div class="filter-btn-left">
+                            <i data-lucide="check-circle-2"></i>
+                            <span>Completed</span>
+                        </div>
+                        <span class="filter-count" id="count-completed">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Categories / Tags -->
+            <div class="nav-section">
+                <div class="section-title">Categories</div>
+                <div class="tags-container" id="sidebar-tags">
+                    <!-- Dynamic tag badges will render here -->
+                    <span class="nlp-placeholder-tip">No tags defined yet. Use #tag in task input.</span>
+                </div>
+            </div>
+
+            <!-- Analytics Progress Circular Ring -->
+            <div class="analytics-widget">
+                <div class="analytics-ring-container">
+                    <svg class="analytics-ring" width="70" height="70">
+                        <defs>
+                            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#10b981" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="bg-ring" cx="35" cy="35" r="30" />
+                        <!-- r=30 circumference is ~188.4 -->
+                        <circle class="progress-ring" cx="35" cy="35" r="30" stroke-dasharray="188.4" stroke-dashoffset="188.4" />
+                    </svg>
+                    <div class="analytics-percentage" id="completion-percentage">0%</div>
+                </div>
+                <div class="analytics-stats">
+                    <div class="analytics-title">Daily Focus</div>
+                    <div class="analytics-subtitle" id="analytics-summary">0 of 0 tasks completed</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN MAIN CONTENT -->
+        <main class="content-area">
+            <!-- Header Controls -->
+            <header class="main-header">
+                <div class="clock-widget">
+                    <div id="header-time">00:00:00</div>
+                    <div id="header-date">Loading...</div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="search-tasks" class="search-input" placeholder="Search tasks...">
+                    </div>
+                    
+                    <!-- Sound Toggle -->
+                    <button class="icon-btn active" id="toggle-sound" title="Toggle Sound Feedback">
+                        <i data-lucide="volume-2"></i>
+                    </button>
+                    
+                    <!-- Backup / Restore Button -->
+                    <button class="icon-btn" id="open-backup-modal" title="Import/Export Tasks">
+                        <i data-lucide="database"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- SMART TASK INPUT -->
+            <section class="smart-input-container">
+                <div class="input-row">
+                    <input type="text" id="task-input" class="task-textbox" placeholder="What is your next focus? Type tomorrow at 6 PM #work !high..." autocomplete="off">
+                    <button class="add-task-btn" id="add-task-btn">
+                        <i data-lucide="plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </div>
+                <!-- Real-time NLP Parsed Preview -->
+                <div class="nlp-preview-bar" id="nlp-preview-bar">
+                    <span class="nlp-placeholder-tip">Type a task. Our NLP will extract details in real-time.</span>
+                </div>
+            </section>
+
+            <!-- TASKS LIST -->
+            <section class="task-list-section">
+                <div class="list-header-row">
+                    <div class="list-title" id="current-filter-title">All Focus Tasks</div>
+                </div>
+
+                <div class="tasks-container" id="tasks-container">
+                    <!-- Dynamic tasks list -->
+                    <div class="no-tasks-state">
+                        <i data-lucide="clipboard-list"></i>
+                        <h3>Nothing to focus on yet</h3>
+                        <p>Create a task above or click on other filters to view different states.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- BACKUP MODAL -->
+    <div class="modal" id="backup-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Task Storage Manager</div>
+                <button class="modal-close" id="close-backup-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                    Export your tasks to a local JSON file or restore them from a previous backup.
+                </p>
+                
+                <button class="modal-btn btn-primary" id="export-tasks-btn">
+                    <i data-lucide="download"></i>
+                    <span>Export Tasks Backup (JSON)</span>
+                </button>
+
+                <div class="import-area">
+                    <button class="modal-btn btn-secondary" id="trigger-import-btn">
+                        <i data-lucide="upload"></i>
+                        <span>Import Tasks Backup</span>
+                    </button>
+                    <input type="file" id="import-file-input" accept=".json">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</body>
+</html>
